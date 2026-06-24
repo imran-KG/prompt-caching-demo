@@ -1,0 +1,12 @@
+services:
+  demo:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      # Pick up whichever profile you use locally
+      AWS_PROFILE: ${AWS_PROFILE:-default}
+      AWS_REGION:  ${AWS_REGION:-us-east-1}
+    volumes:
+      # Mount host credentials so the container can call Bedrock without static keys
+      - "${HOME}/.aws:/root/.aws:ro"
